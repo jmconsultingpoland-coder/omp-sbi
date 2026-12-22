@@ -29,7 +29,7 @@ snapshots – SBI cannot be calculated retroactively without them.
 | Evidence threshold | 1.0 | \|SBI\| > 1 |
 | Tendency threshold | 0.75 | |
 | Zero policy | skip both-zero buckets | |
-| Actuals definition | orders / sales / shipments | client decision, document it |
+| Actuals definition | orders / sales / shipments | business decision, document it |
 
 ## 3. Measure architecture
 

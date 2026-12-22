@@ -20,7 +20,7 @@ forecast is planned, e.g. product × customer × location) in one
 | Symbol | Meaning |
 |---|---|
 | `F` | Lagged forecast for the bucket – the forecast that was valid *lag* buckets before it (e.g. Lag 1 month, W‑4). |
-| `A` | Actuals for the bucket (orders, sales, shipments – client-defined). |
+| `A` | Actuals for the bucket (orders, sales, shipments – defined by the business). |
 | `D = F − A` | Forecast deviation. **D > 0 = over-forecast**, D < 0 = under-forecast. |
 
 A bucket where both `F` and `A` are zero is **not** an observation (default

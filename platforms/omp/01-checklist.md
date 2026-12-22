@@ -1,6 +1,6 @@
 # 1. Checklist – decide before you build
 
-Answer these once with the client. All answers go into the **SETTINGS block of
+Answer these once with the business. All answers go into the **SETTINGS block of
 [`upload/build_upload.py`](upload/README.md)**, which generates every upload file
 (the last column says what the setting controls).
 

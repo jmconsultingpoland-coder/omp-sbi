@@ -56,11 +56,10 @@ python -m reference.cli tests/data/synthetic_obs.csv --window 12 --out tests/dat
 | OMP macro library | 🟡 earlier version uploaded and parsed in OMP; current version not yet tested |
 | Other platforms | open for contribution |
 
-## Client data
+## Contributing
 
-Never commit client line names, data or configuration exports. Client
-settings (the SETTINGS block of `SBI_Core`, answered checklists) belong in
-the client's environment, not in this repository.
+Use only synthetic data and neutral names. Keep your own settings (the
+SETTINGS block of `SBI_Core`, answered checklists) outside this repository.
 
 ## License
 

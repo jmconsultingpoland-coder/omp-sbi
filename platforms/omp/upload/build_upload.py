@@ -3,10 +3,10 @@
 Usage (from this folder):
     python build_upload.py            # minimal layout: business columns + PARTITIONID/APPLICATION
     python build_upload.py --full     # full export layout (system columns present) in ./full/
-    python build_upload.py --out DIR  # write to DIR instead - use this for client-specific runs
+    python build_upload.py --out DIR  # write to DIR instead - use this for environment-specific runs
                                       # so the repository keeps its neutral defaults
 
-All client decisions (checklist, chapter 1) are made in the SETTINGS block
+All decisions (checklist, chapter 1) are made in the SETTINGS block
 below - nowhere else. The script injects them into the SBI_Core Expression and
 into the Version History line, so the repository macros keep neutral defaults.
 
@@ -23,7 +23,7 @@ import re
 import sys
 
 # ===========================================================================
-# SETTINGS - client decisions (checklist, chapter 1)
+# SETTINGS - your decisions (checklist, chapter 1)
 # ===========================================================================
 # Version History line (checklist 1-3)
 FORECAST_GROUP = "Consensus"                 # forecast group of the saved versions

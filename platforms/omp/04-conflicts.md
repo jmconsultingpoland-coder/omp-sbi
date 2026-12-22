@@ -53,7 +53,7 @@ Set in the Visualization and Report tabs. Stored values:
 | `Conflict overview report` | `RankingExp` | `abs(ViolationValue)` (most biased first) |
 | `Conflict overview report` | `SparklineValueType` / `SparklineValueShowAs` | `PV line` / `Straight line` (line: `SBI Lag Forecast`) |
 | `Form:ForecastItem` | `VisualizeAs` / `Attributes` | `Color` / `["ForecastItem.*"]` |
-| `Conflict overview report` | `Navigation` | empty – optional: navigation to the client's planning dashboard |
+| `Conflict overview report` | `Navigation` | empty – optional: navigation to your planning dashboard |
 
 **`SBI_FI_PV`**
 
@@ -77,7 +77,7 @@ Bands are mutually exclusive, so it adds convenience, not logic.
 |---|---|---|
 | `SBI_FI_Evidence`, `SBI_FI_Tendency` | `ForecastItem` | expression returning 1 for items to check, e.g. active and plannable |
 
-Prefer the client's existing To-do item filter if there is one.
+Prefer your existing To-do item filter if there is one.
 
 ## 4.6 Severity colours (optional ColorSubScheme)
 

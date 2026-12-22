@@ -71,7 +71,7 @@ Float               Deviation;
 Float               Sbi     = 0.0;
 
 // ---------------------------------------------------------------------------
-// SETTINGS - the only client-specific values of the whole SBI build.
+// SETTINGS - the only environment-specific values of the whole SBI build.
 // Values are injected by platforms/omp/upload/build_upload.py (checklist,
 // chapter 1). When loading this file by hand, edit them here.
 // ---------------------------------------------------------------------------

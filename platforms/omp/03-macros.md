@@ -22,7 +22,7 @@ one imports it), then parse each one:
 
 ## 3.2 The SETTINGS block of `SBI_Core`
 
-The only place in the library with client values. With the upload route it is
+The only place in the library with environment-specific values. With the upload route it is
 filled by `build_upload.py`; when loading the `.frm` files by hand, edit it
 directly:
 

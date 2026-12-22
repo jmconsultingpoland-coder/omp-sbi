@@ -16,7 +16,7 @@ order (imports must exist before the macros that use them):
 | 8 | `SBI_Line_Value` | optional key-figure line, item cell | LineSchemeLineDef `ValueFormula` |
 | 9 | `SBI_Line_AggrValue` | optional key-figure line, node cell | LineSchemeLineDef `AggrValueFormula` |
 
-The **only** place with client-specific values is the SETTINGS block at the
+The **only** place with environment-specific values is the SETTINGS block at the
 top of `SBI_Core`. The upload route fills it automatically from
 [`../upload/build_upload.py`](../upload/README.md); these files keep neutral defaults.
 

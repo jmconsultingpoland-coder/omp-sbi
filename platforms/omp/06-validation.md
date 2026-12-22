@@ -40,7 +40,7 @@
 
 ## 6.3 Performance
 
-| Check | Target (agree with the client) |
+| Check | Target (agree with the business) |
 |---|---|
 | To-do List refresh, full scope | acceptable at cycle start |
 | Planning view on a leaf with `SBI_FI_PV` active | no visible delay |

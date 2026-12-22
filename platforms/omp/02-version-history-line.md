@@ -1,7 +1,7 @@
 # 2. The SBI Version History line
 
 SBI reads the lagged forecast from its own line. Creating it under a fixed name
-keeps every macro identical across clients.
+keeps every macro identical across environments.
 
 **Upload route:** `[Table]LineSchemeLineDef.tsv` and
 `[Table]LineSchemeLineDefProp.tsv` from [`upload/`](upload/README.md) create
@@ -39,7 +39,7 @@ with history:
 
 * past buckets show values; future buckets may be empty – SBI only uses past buckets;
 * compare one past bucket with the forecast you remember from the cycle *lag*
-  buckets earlier (or with an existing client lag line, if any).
+  buckets earlier (or with an existing lag line, if any).
 
 Or in the OPAL console:
 

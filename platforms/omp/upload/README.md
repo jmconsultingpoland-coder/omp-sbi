@@ -3,7 +3,7 @@
 Ready-to-upload OMP table files. They replace the manual work in the
 Expression form, the LineSchemeLineDef form and the Manage Conflicts dialog.
 
-## 1. Set the client values
+## 1. Set your values
 
 Edit the **SETTINGS** block at the top of [`build_upload.py`](build_upload.py)
 with the answers of the [checklist](../01-checklist.md), then regenerate:
@@ -57,5 +57,5 @@ lag 1, raw sales history, automatic window).
 3. Open Manage Conflicts once and check the three SBI conflicts.
 4. Export to the repository (RepoItem) as usual.
 
-Not included on purpose (client-specific): `ConflictDefFilter` (which items get
-alerts – add the client's To-do item filter) and navigation to a dashboard.
+Not included on purpose (environment-specific): `ConflictDefFilter` (which items get
+alerts – add your To-do item filter) and navigation to a dashboard.

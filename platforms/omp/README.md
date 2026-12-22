@@ -17,17 +17,17 @@ Maths and tool-neutral design: [`core/docs`](../../core/docs/methodology.md).
 1. **One core, thin wrappers.** `SBI_Core` holds all logic and all settings.
    Every conflict, the extra line and the key-figure line call it, so they can
    never disagree.
-2. **No dependency on client naming.**
+2. **No dependency on local naming.**
    * Actuals come from `GetSalesHistory` – no line name needed (a sales line can
      be configured instead, e.g. processed history).
    * Buckets come from `GlobalBucketSeries` – no bucket scheme name needed;
      weekly or monthly is detected from the bucket length.
    * The lagged forecast comes from **SBI's own Version History line**
      `SBI/LagForecast`. Its name is fixed by this guide; only its three
-     properties (base line, forecast group, number of cycles) are client
+     properties (base line, forecast group, number of cycles) are local
      choices. OPAL has no function that reads a saved forecast version without
      such a line, so this is the one object SBI must add.
-3. **Everything client-specific is answered once** in the
+3. **Everything environment-specific is answered once** in the
    [checklist](01-checklist.md) and entered in one place – the SETTINGS block of
    [`upload/build_upload.py`](upload/README.md), which generates **ready-to-upload
    table files for the whole build** (Expressions, lines, conflicts).
@@ -109,7 +109,7 @@ flowchart LR
 
 | Step | Chapter | Result |
 |---|---|---|
-| 1 | [Checklist](01-checklist.md) → SETTINGS in `upload/build_upload.py`, regenerate | all client decisions in one place |
+| 1 | [Checklist](01-checklist.md) → SETTINGS in `upload/build_upload.py`, regenerate | all decisions in one place |
 | 1b | Upload the files of [`upload/`](upload/README.md) in the listed order | Expressions, line and conflicts exist |
 | 2 | [Version History line](02-version-history-line.md) | `SBI/LagForecast` returns the lagged forecast in past buckets |
 | 3 | [Macros](03-macros.md) | 9 Expressions loaded, SETTINGS filled in, `SBI_Core` tested in the console |
