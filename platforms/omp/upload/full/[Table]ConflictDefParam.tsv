@@ -1,0 +1,4 @@
+ConflictDefId	ParamType	COMMENTS	DataOrigin	ParamValue	PARTITIONID	APPLICATION	ObjectStatus	SID	SOURCE	TXID
+SBI_FI_Evidence	ConflictTriggers			{"ObjectAttributeTriggers":[],"TimeQuantityModelTriggers":[],"_FormatVersion":1}	common	PLS				
+SBI_FI_Tendency	ConflictTriggers			{"ObjectAttributeTriggers":[],"TimeQuantityModelTriggers":[],"_FormatVersion":1}	common	PLS				
+SBI_FI_PV	ConflictTriggers			{"ObjectAttributeTriggers":[],"TimeQuantityModelTriggers":[],"_FormatVersion":1}	common	PLS				

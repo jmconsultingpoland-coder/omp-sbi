@@ -1,0 +1,2 @@
+LineSchemeLineDefId	LineSchemeType	SplitLineSchemeLineDefId	LineType	LineLabel	ValueFormula	ValueType	AggrValueFormula	AggrFunction	TotalColumnFunction	MacroAfterEdit	MacroDefineEdit	AggrMacroAfterEdit	AggrMacroDefineEdit	ColorBarColorSubSchemeId	DetermineZeroPrecision	NumberFormat	ShowZeroAsBlank	APPLICATION	ApplyCurrencyConversion	PARTITIONID	PastDataDefinition	PastLineSchemeLineDefId	ValueFormulaCached
+SBI/LagForecast	ForecastItem		Version History Line	SBI Lag Forecast		Float		SUM	SUM								YES	PLS	NO	common	DEFAULT		NO

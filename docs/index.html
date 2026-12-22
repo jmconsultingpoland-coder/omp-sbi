@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systematic Bias Indicator, explained</title>
+<meta name="description" content="What the Systematic Bias Indicator (SBI) tells a demand planner, explained without statistics.">
+<style>
+:root{--paper:#fbfcfd;--ink:#14213a;--soft:#51607a;--rule:#cfd7e3;--wash:#eaeff6;--over:#1f6fd1;--under:#d9601a;--watch:#f2c14e;--act:#b3263c;--off:#dfe5ee;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#121a29;--ink:#e9eef7;--soft:#a5b2c8;--rule:#35425a;--wash:#1c2740;--over:#5b9df0;--under:#f08a4b;--watch:#d9a62e;--act:#e0566b;--off:#2b374e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.6 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main,footer{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+h1{font-size:clamp(2.3rem,6.5vw,4.2rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 1.25rem;max-width:15em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 .75rem;text-wrap:balance}
+h3{font-size:1.125rem;margin:0 0 .25rem}
+p{max-width:38em;margin:0 0 1rem}
+section{padding:4.5rem 0 0}
+header{padding:4rem 0 0}
+a{color:var(--over)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.5rem;margin-top:2rem}
+.pair p{margin-top:.75rem;color:var(--soft)}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;position:relative}
+.col{display:grid;grid-template-rows:1fr 1fr;height:100%;position:relative;min-width:0}
+.bars .col{height:var(--h,190px)}
+.up,.dn{display:flex;flex-direction:column;align-items:center;min-height:0}
+.up{justify-content:flex-end;border-bottom:2px solid var(--ink)}
+.bar{width:100%;max-width:34px;transition:height .25s}
+.up .bar{background:var(--over)}.dn .bar{background:var(--under)}
+.num{font-size:.8125rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.off .bar{background:var(--off)}.off .num{color:var(--soft);text-decoration:line-through}
+.key{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:1rem;color:var(--soft);margin:0 0 1rem}
+.key span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;background:var(--c)}
+.coins{display:grid;gap:5px;justify-content:start;margin-top:.5rem;min-height:0}
+.coins i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.coins i.h{background:var(--ink)}
+.lab{background:var(--wash);margin-top:2rem;padding:clamp(1rem,3vw,2rem)}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+button{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--rule);padding:.5rem 1rem;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--over);outline-offset:3px}
+.slide{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 1.5rem}
+.slide input{flex:1 1 12rem;min-height:32px;accent-color:var(--ink)}
+.sum{margin:1.5rem 0 0;max-width:none}
+.scale{position:relative;margin:4rem 0 0;padding-bottom:3.6rem}
+.track{display:grid;grid-template-columns:1fr .5fr 3fr .5fr 1fr;gap:2px;height:20px}
+.track i:nth-child(1),.track i:nth-child(5){background:var(--act)}.track i:nth-child(2),.track i:nth-child(4){background:var(--watch)}.track i:nth-child(3){background:var(--off)}
+.tick{position:absolute;top:26px;transform:translateX(-50%);font-size:.875rem;font-variant-numeric:tabular-nums}
+.side{position:absolute;top:52px;font-size:.9375rem;color:var(--soft)}
+.pin{position:absolute;bottom:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font-weight:700;transition:left .25s;text-align:center;line-height:1.2}
+.pin::after{content:"";display:block;margin:4px auto 0;width:0;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.verdict{font-size:1.375rem;line-height:1.35;font-weight:700;margin:1rem 0 0;min-height:4.1em;max-width:30em}
+table{border-collapse:collapse;width:100%;margin-top:1.5rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem 1rem .8rem 0;border-top:1px solid var(--rule)}
+thead th{border-top:0;color:var(--soft);font-weight:400;padding-bottom:.4rem}
+tbody th{border-left:8px solid var(--c);padding-left:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{margin:1.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.5rem 2.5rem}
+dt{font-weight:700}dd{margin:.15rem 0 0;color:var(--soft)}
+details{margin-top:4.5rem;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;padding:1rem 0;font-size:1.25rem}
+.f{background:var(--wash);padding:1rem 1.25rem;max-width:none}
+footer{padding-top:3rem;padding-bottom:4rem;color:var(--soft);font-size:1rem}
+@media(max-width:560px){.num{font-size:.6875rem}.bars{gap:2px}table,tbody,tr,td,tbody th{display:block}thead{display:none}tr{border-top:1px solid var(--rule);padding:.8rem 0}tbody th,td{border-top:0;padding:.15rem 0 .15rem .8rem}td{border-left:8px solid transparent}tbody th{border-left:8px solid var(--c)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Every forecast is wrong. Is yours always wrong the same way?</h1>
+<p>Here are two products over the same twelve months. Each bar shows how far the forecast missed actual sales.</p>
+<div class="key"><span style="--c:var(--over)">forecast too high</span><span style="--c:var(--under)">forecast too low</span></div>
+<div class="pair">
+<div><h3>Product A</h3><div class="bars" id="heroA"></div><p>Misses by 16 or 17 units in a typical month, sometimes up, sometimes down. Over a year it evens out.</p></div>
+<div><h3>Product B</h3><div class="bars" id="heroB"></div><p>Misses by about 15 units, slightly less than A. But almost always upwards, so stock keeps piling up.</p></div>
+</div>
+<p style="margin-top:2rem">Judged by the size of the miss, B looks a little better. Yet B is the one with a habit you can fix. The Systematic Bias Indicator (SBI) exists to find B.</p>
+</header>
+
+<section>
+<h2>When does a streak stop being luck?</h2>
+<p>Think of a coin. Every filled circle is heads. Both coins below landed on heads 70% of the time.</p>
+<div class="pair">
+<div><h3>7 heads in 10 flips</h3><div class="coins" id="c10" role="img" aria-label="7 of 10 circles filled"></div><p>A fair coin does this, or better, about 1 time in 6. You would not accuse anyone.</p></div>
+<div><h3>70 heads in 100 flips</h3><div class="coins" id="c100" role="img" aria-label="70 of 100 circles filled"></div><p>A fair coin does this, or better, about 1 time in 25,000. Something is wrong with this coin.</p></div>
+</div>
+<p style="margin-top:2rem">The share is the same, but the amount of evidence is not. SBI treats forecast misses the same way. It asks how one-sided they are, and whether there are enough of them to rule out luck.</p>
+</section>
+
+<section>
+<h2>Try it</h2>
+<p>Pick a situation, then change how many months of history you have. Grey months are left out. The data is made up; the calculation is the real one.</p>
+<div class="lab">
+<div class="choices" id="choices">
+<button type="button" data-k="a" aria-pressed="false">Misses both ways</button>
+<button type="button" data-k="b" aria-pressed="true">Almost always too high</button>
+<button type="button" data-k="d" aria-pressed="false">Almost always too low</button>
+<button type="button" data-k="c" aria-pressed="false">One huge miss</button>
+</div>
+<div class="slide"><label for="n">Months of history</label><input type="range" id="n" min="3" max="12" step="1" value="12"><strong id="nout">12</strong></div>
+<div class="bars" id="lab" style="--h:230px"></div>
+<p class="sum" id="sum"></p>
+<div class="scale" id="scale" role="img" aria-label="SBI scale">
+<div class="pin" id="pin"></div>
+<div class="track"><i></i><i></i><i></i><i></i><i></i></div>
+<span class="tick" style="left:16.67%">−1</span><span class="tick" style="left:25%">−0.75</span><span class="tick" style="left:50%">0</span><span class="tick" style="left:75%">0.75</span><span class="tick" style="left:83.33%">1</span>
+<span class="side" style="left:0">always too low</span><span class="side" style="right:0">always too high</span>
+</div>
+<p class="verdict" id="verdict" aria-live="polite" aria-atomic="true"></p>
+</div>
+</section>
+
+<section>
+<h2>How to read the number</h2>
+<p>The sign tells you the direction: plus means the forecast is too high, minus means too low. The distance from zero tells you how sure you can be.</p>
+<table>
+<thead><tr><th scope="col">SBI, plus or minus</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr style="--c:var(--off)"><th scope="row">up to 0.75</th><td>No proof of a habit. The misses can be chance.</td><td>No bias correction needed. The forecast can still be inaccurate.</td></tr>
+<tr style="--c:var(--watch)"><th scope="row">0.75 to 1</th><td>Tendency. It looks one-sided, but the proof is thin.</td><td>Watch it. Look again next month.</td></tr>
+<tr style="--c:var(--act)"><th scope="row">above 1</th><td>Evidence. Luck alone is an unlikely explanation.</td><td>Find the cause: a missed trend, an optimistic uplift, a promotion that never ended in the plan. Then correct the forecast.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>What SBI assumes</h2>
+<dl>
+<div><dt>The forecast is judged as it was made</dt><dd>Sales are compared with the forecast from an earlier cycle, typically one month before, not with a version corrected afterwards.</dd></div>
+<div><dt>Only the recent past counts</dt><dd>By default the last 12 months, or 14 weeks for weekly planning.</dd></div>
+<div><dt>Nine months before it says “evidence”</dt><dd>A single product with fewer than nine usable months can reach “tendency” at most, even if every miss goes the same way.</dd></div>
+<div><dt>Empty months are left out</dt><dd>No forecast and no sales means nothing to judge. The OMP version also skips every month with a forecast of zero, because it cannot tell “zero” from “not saved”.</dd></div>
+<div><dt>Months are treated as separate evidence</dt><dd>If one event distorts several months in a row, SBI may sound more certain than it should.</dd></div>
+<div><dt>Some false alarms remain</dt><dd>With 12 months of pure chance, about 2 products in 100 would still be flagged as evidence. An alert is a reason to look, not a verdict.</dd></div>
+</dl>
+</section>
+
+<section>
+<h2>What SBI does not tell you</h2>
+<dl>
+<div><dt>How big the problem is</dt><dd>A small but constant miss can score higher than a large, irregular one. Read SBI together with bias in percent and with volume.</dd></div>
+<div><dt>Why it happens</dt><dd>It points at the product. The reason is for the planner to find.</dd></div>
+<div><dt>Whether the forecast is accurate</dt><dd>Product A above has almost no bias and is still wrong every month.</dd></div>
+<div><dt>What is hidden inside a group</dt><dd>One product too high and one too low can cancel out in the group total. Check the products as well.</dd></div>
+</dl>
+</section>
+
+<details>
+<summary>Show the formula</summary>
+<p>SBI multiplies two things: how one-sided the misses are, and how much weight the number of months gives them.</p>
+<p class="f">SBI = (sum of misses ÷ sum of misses ignoring direction) × weight(n)</p>
+<p class="f">weight(n) = √(2n ÷ π) ÷ t(0.975, n − 1)</p>
+<p>A miss is forecast minus sales, n is the number of months, and t is the Student t value used for a 95% confidence interval. The weight is 0.64 for 5 months, 1.04 for 9 and 1.26 for 12. That is why nine months are needed to pass 1.</p>
+<p>For Product B: 174 ÷ 184 × 1.26 = 1.19.</p>
+<p>The full derivation is in the <a href="https://github.com/jmconsultingpoland-coder/omp-sbi/blob/main/core/docs/methodology.md">methodology</a>.</p>
+</details>
+</main>
+<footer>Part of the open-source project <a href="https://github.com/jmconsultingpoland-coder/omp-sbi">omp-sbi</a>. All data on this page is invented.</footer>
+<script>
+const D={a:[18,-22,15,-12,20,-19,-14,17,-21,16,-10,14],b:[18,22,15,12,20,-5,14,17,21,16,10,14],c:[12,-10,8,-9,95,-11,9,-8,10,-12,7,-9]};
+D.d=[-14,-19,-11,-17,6,-21,-15,-13,-18,-12,-20,-16];
+const T=[12.706205,4.302653,3.182446,2.776445,2.570582,2.446912,2.364624,2.306004,2.262157,2.228139,2.200985];
+const $=id=>document.getElementById(id),sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
+function bars(el,data,from,nums){
+ const max=Math.max(...data.map(Math.abs))*(nums?1.22:1.05);
+ el.setAttribute('role','img');
+ el.setAttribute('aria-label','Forecast minus sales by month: '+data.slice(from).map(sg).join(', '));
+ if(!el.children.length)el.innerHTML=data.map(()=>'<div class="col"><div class="up"></div><div class="dn"></div></div>').join('');
+ data.forEach((x,i)=>{const c=el.children[i],h=Math.abs(x)/max*100,b=`<div class="bar" style="height:${h}%"></div>`,t=nums?`<span class="num">${sg(x)}</span>`:'';
+  c.className='col'+(i<from?' off':'');c.children[0].innerHTML=x>0?t+b:'';c.children[1].innerHTML=x<0?b+t:'';});
+}
+bars($('heroA'),D.a,0);bars($('heroB'),D.b,0);
+function coins(el,n,per){el.style.gridTemplateColumns=`repeat(${per},18px)`;
+ const pat=[1,1,0,1,1,1,0,1,0,1];
+ el.innerHTML=Array.from({length:n},(_,i)=>`<i class="${pat[(i+Math.floor(i/10)*3)%10]?'h':''}"></i>`).join('');}
+coins($('c10'),10,10);coins($('c100'),100,10);
+let k='b';
+function draw(){
+ const n=+$('n').value,all=D[k],s=12-n,d=all.slice(s),net=d.reduce((x,y)=>x+y,0),abs=d.reduce((x,y)=>x+Math.abs(y),0);
+ const w=Math.sqrt(2*n/Math.PI)/T[n-2],v=net/abs*w,A=Math.abs(v),dir=v>0?'high':'low';
+ $('nout').textContent=n;bars($('lab'),all,s,true);
+ $('sum').textContent=`The misses add up to ${sg(net)} units. Ignoring direction, they add up to ${abs}. So ${Math.round(Math.abs(net)/abs*100)}% of the error is left after ups and downs cancel out.`;
+ $('pin').textContent='SBI '+(v<0?'−':'')+A.toFixed(2);$('pin').style.left=Math.min(92,Math.max(8,(v+1.5)/3*100))+'%';
+ $('scale').setAttribute('aria-label','SBI is '+v.toFixed(2)+' on a scale where beyond plus or minus 1 is evidence');
+ $('verdict').textContent=A>1?`Evidence: this forecast is systematically too ${dir}.`:A>.75?`Tendency: it looks consistently too ${dir}, but the proof is still thin.`:w<=.75?'Too little history to say anything, even if every miss went the same way.':k==='c'&&s<5?'No evidence. One huge miss is an accident, not a habit.':'No evidence of a habit. The misses go both ways.';
+}
+$('n').addEventListener('input',draw);
+document.querySelectorAll('#choices button').forEach(b=>b.addEventListener('click',()=>{k=b.dataset.k;document.querySelectorAll('#choices button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}));
+draw();
+</script>
+</body>
+</html>

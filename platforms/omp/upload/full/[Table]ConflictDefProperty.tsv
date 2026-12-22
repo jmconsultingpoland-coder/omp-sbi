@@ -1,0 +1,66 @@
+ConflictDefId	PropertyType	VisualizationContext	COMMENTS	DataOrigin	PARTITIONID	PropertyValue	APPLICATION	ObjectStatus	SID	SOURCE	TXID
+SBI_FI_Evidence	VisualizeAs	To-do list			common	ToDoItem	PLS				
+SBI_FI_Evidence	MaxNofToDoItems	To-do list			common	100	PLS				
+SBI_FI_Evidence	RefreshMode	To-do list			common	Automatically	PLS				
+SBI_FI_Evidence	VisualizeAs	Pyramid:ForecastItem			common	Icon	PLS				
+SBI_FI_Evidence	VisualizeAs	Form:ForecastItem			common	Color	PLS				
+SBI_FI_Evidence	Attributes	Form:ForecastItem			common	["ForecastItem.*"]	PLS				
+SBI_FI_Evidence	IdExp	Conflict overview report			common	ForecastItem.ForecastItemId	PLS				
+SBI_FI_Evidence	DescriptionExp	Conflict overview report			common		PLS				
+SBI_FI_Evidence	ExtraLine	Conflict overview report			common	YES	PLS				
+SBI_FI_Evidence	ShowExtraLine	Conflict overview report			common	AsViolation	PLS				
+SBI_FI_Evidence	ExtraLineExp	Conflict overview report			common	@SBI_Conflict_FI_ExtraLine	PLS				
+SBI_FI_Evidence	RankingExp	Conflict overview report			common	abs(ViolationValue)	PLS				
+SBI_FI_Evidence	Navigation	Conflict overview report			common		PLS				
+SBI_FI_Evidence	SparklineColumnMargin	Conflict overview report			common	0	PLS				
+SBI_FI_Evidence	SparklineColumnVisMode	Conflict overview report			common	1	PLS				
+SBI_FI_Evidence	SparklineLineNegatives	Conflict overview report			common	NO	PLS				
+SBI_FI_Evidence	SparklineMinRefValueEnabled	Conflict overview report			common	YES	PLS				
+SBI_FI_Evidence	SparklineMinRefValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_Evidence	SparklineRefValueEnabled	Conflict overview report			common	YES	PLS				
+SBI_FI_Evidence	SparklineRefValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_Evidence	SparklineType	Conflict overview report			common		PLS				
+SBI_FI_Evidence	SparklineValueShowAs	Conflict overview report			common	Straight line	PLS				
+SBI_FI_Evidence	SparklineValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_Tendency	VisualizeAs	To-do list			common	ToDoItem	PLS				
+SBI_FI_Tendency	MaxNofToDoItems	To-do list			common	100	PLS				
+SBI_FI_Tendency	RefreshMode	To-do list			common	Automatically	PLS				
+SBI_FI_Tendency	VisualizeAs	Pyramid:ForecastItem			common	Icon	PLS				
+SBI_FI_Tendency	VisualizeAs	Form:ForecastItem			common	Color	PLS				
+SBI_FI_Tendency	Attributes	Form:ForecastItem			common	["ForecastItem.*"]	PLS				
+SBI_FI_Tendency	IdExp	Conflict overview report			common	ForecastItem.ForecastItemId	PLS				
+SBI_FI_Tendency	DescriptionExp	Conflict overview report			common		PLS				
+SBI_FI_Tendency	ExtraLine	Conflict overview report			common	YES	PLS				
+SBI_FI_Tendency	ShowExtraLine	Conflict overview report			common	AsViolation	PLS				
+SBI_FI_Tendency	ExtraLineExp	Conflict overview report			common	@SBI_Conflict_FI_ExtraLine	PLS				
+SBI_FI_Tendency	RankingExp	Conflict overview report			common	abs(ViolationValue)	PLS				
+SBI_FI_Tendency	Navigation	Conflict overview report			common		PLS				
+SBI_FI_Tendency	SparklineColumnMargin	Conflict overview report			common	0	PLS				
+SBI_FI_Tendency	SparklineColumnVisMode	Conflict overview report			common	1	PLS				
+SBI_FI_Tendency	SparklineLineNegatives	Conflict overview report			common	NO	PLS				
+SBI_FI_Tendency	SparklineMinRefValueEnabled	Conflict overview report			common	YES	PLS				
+SBI_FI_Tendency	SparklineMinRefValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_Tendency	SparklineRefValueEnabled	Conflict overview report			common	YES	PLS				
+SBI_FI_Tendency	SparklineRefValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_Tendency	SparklineType	Conflict overview report			common		PLS				
+SBI_FI_Tendency	SparklineValueShowAs	Conflict overview report			common	Straight line	PLS				
+SBI_FI_Tendency	SparklineValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_PV	VisualizeAs	PlanningView:ForecastItem			common	Color	PLS				
+SBI_FI_PV	VisualizeOn	PlanningView:ForecastItem			common		PLS				
+SBI_FI_PV	LineLabels	PlanningView:ForecastItem			common	SBI Lag Forecast	PLS				
+SBI_FI_PV	IdExp	Conflict overview report			common	''	PLS				
+SBI_FI_PV	DescriptionExp	Conflict overview report			common	''	PLS				
+SBI_FI_PV	ExtraLine	Conflict overview report			common	NO	PLS				
+SBI_FI_PV	ShowExtraLine	Conflict overview report			common	Expanded	PLS				
+SBI_FI_PV	RankingExp	Conflict overview report			common	abs(ViolationValue)	PLS				
+SBI_FI_PV	Navigation	Conflict overview report			common		PLS				
+SBI_FI_PV	SparklineColumnMargin	Conflict overview report			common	0	PLS				
+SBI_FI_PV	SparklineColumnVisMode	Conflict overview report			common	1	PLS				
+SBI_FI_PV	SparklineLineNegatives	Conflict overview report			common	NO	PLS				
+SBI_FI_PV	SparklineMinRefValueEnabled	Conflict overview report			common	YES	PLS				
+SBI_FI_PV	SparklineMinRefValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_PV	SparklineRefValueEnabled	Conflict overview report			common	YES	PLS				
+SBI_FI_PV	SparklineRefValueType	Conflict overview report			common	PV line	PLS				
+SBI_FI_PV	SparklineType	Conflict overview report			common		PLS				
+SBI_FI_PV	SparklineValueShowAs	Conflict overview report			common	Straight line	PLS				
+SBI_FI_PV	SparklineValueType	Conflict overview report			common	PV line	PLS				

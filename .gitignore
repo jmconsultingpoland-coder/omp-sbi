@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+# filled-in client parameter files belong in private repositories
+platforms/*/parameters.*.yaml
+!platforms/*/parameters.example.yaml

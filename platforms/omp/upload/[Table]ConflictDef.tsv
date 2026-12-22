@@ -1,0 +1,4 @@
+ConflictDefId	AsPercentage	AutoRefresh	Color	ColorSubSchemeId	Comments	ConflictFormula	ConflictObjectClassId	ConflictType	GroupId	InMenu	Label	Modifiable	PARTITIONID	Permissions	Precision	PrecisionAsPercentage	SeqNr	Translate	APPLICATION
+SBI_FI_Evidence	NO	YES	(230,57,70)		Systematic Bias Indicator |SBI| > evidence threshold (omp-sbi)	@SBI_Conflict_FI_ToDo_Evidence	ForecastItem	UserDefined	SBI	YES	[F] SBI - evidence of bias	NO	common		1e-6	NO	1	NO	PLS
+SBI_FI_Tendency	NO	YES	(255,183,3)		Systematic Bias Indicator between tendency and evidence threshold (omp-sbi)	@SBI_Conflict_FI_ToDo_Tendency	ForecastItem	UserDefined	SBI	YES	[F] SBI - tendency to bias	NO	common		1e-6	NO	2	NO	PLS
+SBI_FI_PV	NO	NO	(244,146,59)		Highlights the SBI calculation window on a forecast item (omp-sbi)	@SBI_Conflict_FI_PV	Cell	PlanningViewCell	SBI	YES	[F] SBI - bias window	NO	common		1e-6	NO	3	NO	PLS
